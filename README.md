@@ -2,8 +2,8 @@
 
 > **End-to-end customer retention, cohort analysis, and RFM segmentation pipeline for data-driven CRM budget allocation.**  
 > **Dataset:** Online Retail II (UCI, `2009-12-01` → `2011-12-09`) | **Snapshot Date:** `2011-12-10`  
-> **Tech Stack:** `PostgreSQL (SQL)` → `Python (pandas, numpy, matplotlib, seaborn, scikit-learn)` → `Power BI (Star Schema & DAX)`  
-> **Docs:** [Full Technical Report](docs/report.md) | [Power BI Architecture & DAX](powerbi/README.md)
+> **Tech Stack:** `PostgreSQL (SQL)` → `Python (pandas, numpy, matplotlib, seaborn, scikit-learn)`  
+> **Docs:** [Full Technical Report](docs/report.md) | [Analysis Notebook](notebooks/01_rfm_clustering_clv.ipynb)
 
 ---
 
@@ -28,18 +28,18 @@ Phân tích trên **1,067,371 giao dịch thô** (sau làm sạch còn **36,594 
 
 ---
 
-## 2. Interactive Power BI Dashboard
+## 2. Visual Highlights (Python 300 dpi)
 
-Dashboard gồm 2 trang (`21` visuals, `41` DAX measures chuẩn *Ratio of Sums* và giữ nguyên `BLANK()` cho ô Cohort chưa đủ `Observation Window`). File [`Ecommerce_Retention_RFM.pbip`](powerbi/Ecommerce_Retention_RFM.pbip) là **source of truth** quản lý bằng Git (TMDL + PBIR); [`Ecommerce_Retention_RFM.pbix`](powerbi/Ecommerce_Retention_RFM.pbix) là bản đóng gói sẵn dữ liệu sạch để mở xem nhanh 1-click. Xem chi tiết Star Schema & kiến trúc DAX tại [Power BI Documentation](powerbi/README.md).
+Toàn bộ `6` biểu đồ phân tích (`300 dpi`) được sinh trực tiếp từ [notebooks/01_rfm_clustering_clv.ipynb](notebooks/01_rfm_clustering_clv.ipynb) trên cùng tập dữ liệu sạch đối soát 100% với PostgreSQL. Dưới đây là 3 biểu đồ trọng tâm *(xem đủ 6 biểu đồ cùng phân tích Lifecycle, Outlier Audit & K-Means Validation tại [Full Technical Report](docs/report.md))*:
 
-### Page 1 — Customer Lifecycle & Cohort Retention
-![Power BI Page 1 — Customer Lifecycle & Cohort Retention](powerbi/screenshots/page1_lifecycle_cohort.png)
+### Cohort Retention Heatmap — Điểm gãy `M0 → M1` (`NULL` cho ô chưa mature)
+![Monthly Cohort Retention Heatmap](images/03_cohort_retention_heatmap.png)
 
-### Page 2 — RFM Segmentation, Historical CLV & CRM Action Plan
-![Power BI Page 2 — RFM Segmentation & CRM Action Plan](powerbi/screenshots/page2_rfm_action_plan.png)
+### Purchase Interval Distribution — Ngưỡng Pre-Lapsed (`P75`) & Lapsed (`P80`)
+![Purchase Interval Distribution & Data-Driven Lapsed Threshold](images/02_purchase_interval_distribution.png)
 
-### Semantic Model — Star Schema (Single-Direction `1:*`, Zero Fan-out)
-![Power BI Star Schema Data Model](powerbi/screenshots/model_star_schema.png)
+### RFM Revenue Concentration (Pareto) & Historical Revenue CLV
+![RFM Pareto & Historical Revenue CLV](images/06_rfm_pareto_clv.png)
 
 ---
 
@@ -73,7 +73,7 @@ Dashboard gồm 2 trang (`21` visuals, `41` DAX measures chuẩn *Ratio of Sums*
 ecommerce-customer-retention-rfm/
 ├── data/
 │   ├── raw/                                  # Đặt Online Retail II (UCI) tại đây (gitignored)
-│   └── processed/                            # 10 bảng CSV sạch chuẩn hóa cho Python & Power BI
+│   └── processed/                            # 10 bảng CSV sạch chuẩn hóa (SQL outputs & RFM exports)
 ├── sql/
 │   ├── 00_load_data.sql                      # Staging DDL & lệnh \copy nạp CSV (PostgreSQL)
 │   ├── 01_data_cleaning.sql                  # DQ Audit waterfall, Valid Order Rule, clean_orders
@@ -81,14 +81,7 @@ ecommerce-customer-retention-rfm/
 │   └── 03_cohort_matrix.sql                  # Cohort Retention Matrix với NULL maturity
 ├── notebooks/
 │   └── 01_rfm_clustering_clv.ipynb           # RFM, ties handling, K-Means, CLV & 6 biểu đồ 300 dpi
-├── powerbi/
-│   ├── Ecommerce_Retention_RFM.pbip          # Power BI Project — source of truth (TMDL + PBIR)
-│   ├── Ecommerce_Retention_RFM.pbix          # Bản đóng gói sẵn dữ liệu sạch (xem nhanh 1-click)
-│   ├── Ecommerce_Retention_RFM.SemanticModel/# Star Schema, Power Query M, DimDate & 41 DAX Measures
-│   ├── Ecommerce_Retention_RFM.Report/       # PBIR 2 trang (21 visuals + ExecutiveCleanTheme)
-│   ├── screenshots/                          # Ảnh chụp 2 trang Dashboard & mô hình Star Schema
-│   └── README.md                             # Kiến trúc Star Schema, quy tắc DAX & hướng dẫn refresh
-├── images/                                   # 6 biểu đồ phân tích 300 dpi nhúng trong docs/report.md
+├── images/                                   # 6 biểu đồ phân tích 300 dpi (README.md & docs/report.md)
 ├── docs/
 │   └── report.md                             # Báo cáo phân tích & kỹ thuật đầy đủ
 ├── requirements.txt
@@ -97,7 +90,7 @@ ecommerce-customer-retention-rfm/
 
 ### Reproducibility
 
-> Toàn bộ **10 file CSV sạch** đã có sẵn trong `data/processed/` để chạy trực tiếp Bước 2 và Bước 3 mà không cần tải file thô (~105 MB).
+> Toàn bộ **10 file CSV sạch** đã có sẵn trong `data/processed/` để chạy trực tiếp Bước 2 mà không cần tải file thô (~105 MB).
 
 1. **Tái lập tầng SQL *(Tùy chọn — PostgreSQL 16+)*:** Tải [Online Retail II (UCI)](https://archive.ics.uci.edu/dataset/502/online+retail+ii), gộp 2 sheet thành `data/raw/online_retail_II.csv` (9 cột: `invoice, stock_code, description, quantity, invoice_date, price, customer_id, country, source_sheet`), bỏ comment dòng `\copy` trong [sql/00_load_data.sql](sql/00_load_data.sql) rồi chạy tuần tự:
    ```bash
@@ -111,4 +104,3 @@ ecommerce-customer-retention-rfm/
    pip install -r requirements.txt
    python -m nbconvert --to notebook --execute --inplace notebooks/01_rfm_clustering_clv.ipynb
    ```
-3. **Mở Power BI Dashboard:** Mở trực tiếp [powerbi/Ecommerce_Retention_RFM.pbix](powerbi/Ecommerce_Retention_RFM.pbix) để xem nhanh, hoặc mở mã nguồn [powerbi/Ecommerce_Retention_RFM.pbip](powerbi/Ecommerce_Retention_RFM.pbip) và cập nhật tham số `DataFolderPath` theo hướng dẫn tại [powerbi/README.md](powerbi/README.md#4-how-to-open-and-refresh-locally).

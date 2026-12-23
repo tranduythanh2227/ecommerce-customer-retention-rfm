@@ -1,6 +1,6 @@
 # Technical & Analytical Report — E-commerce Customer Retention & RFM
 
-> **Navigation:** [← Back to README](../README.md) | [Power BI Architecture & DAX](../powerbi/README.md)  
+> **Navigation:** [← Back to README](../README.md) | [Analysis Notebook](../notebooks/01_rfm_clustering_clv.ipynb)  
 > **Dataset:** Online Retail II (UCI, `2009-12-01` → `2011-12-09`) | **Snapshot Date:** `2011-12-10`
 
 ---

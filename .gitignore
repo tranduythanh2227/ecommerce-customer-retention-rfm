@@ -26,11 +26,6 @@ data/raw/*.csv
 data/raw/*.xlsx
 !data/raw/.gitkeep
 
-# Power BI local cache & user settings
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
-**/.pbi/editorSettings.json
-
 # Secrets & environment variables
 .env
 *.env
