@@ -1,0 +1,3 @@
+scope,interval_pairs,repeat_customers_count,avg_days,p25_days,median_p50_days,p75_days,p80_days,p90_days,max_days
+all_consecutive_orders,30742,4234,52.12,7.0,25.0,62.0,78.0,136.0,714
+cross_day_orders_only,27026,4179,59.29,13.0,32.0,70.0,88.0,148.0,714

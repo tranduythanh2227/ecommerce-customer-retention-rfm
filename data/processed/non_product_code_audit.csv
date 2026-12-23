@@ -1,0 +1,12 @@
+stock_code_upper,line_count,affected_invoices,excluded_revenue_gbp,sample_description
+POST,1803,1803,124648.04,POSTAGE
+M,681,620,151777.67,Manual
+C2,248,248,12546.0,CARRIAGE
+ADJUST,32,32,3538.52,Adjustment by john on 26/01/2010 16
+BANK CHARGES,31,30,450.0, Bank Charges
+PADS,17,17,0.02,PADS TO MATCH ALL CUSHIONS
+DOT,16,16,11906.36,DOTCOM POSTAGE
+TEST001,9,9,225.0,This is a test product.
+D,5,5,397.89,Discount
+ADJUST2,3,3,731.05,Adjustment by Peter on Jun 25 2010 
+TEST002,1,1,1.0,This is a test product.

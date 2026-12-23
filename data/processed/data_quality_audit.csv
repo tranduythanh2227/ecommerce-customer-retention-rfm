@@ -1,0 +1,7 @@
+step_no,step_name,rule_description,rows_removed,pct_of_raw,rows_remaining,pct_remaining_of_raw
+0,0. Raw Input,Combined Year 2009-2010 & Year 2010-2011 sheets,0,0.0,1067371,100.0
+1,1. Exact Duplicates,Deduplicate identical 8-column records (incl. Dec 2010 sheet overlap),34335,3.22,1033036,96.78
+2,2. Missing Customer ID,Remove rows where customer_id IS NULL or blank,235151,22.03,797885,74.75
+3,3. Cancelled Invoices,Remove credit notes / cancellations (invoice LIKE 'C%'),18390,1.72,779495,73.03
+4,4. Invalid Qty/Price,Remove rows where quantity <= 0 OR price <= 0,70,0.01,779425,73.02
+5,5. Non-Product Codes,"Remove fees, adjustments, postage & test SKUs (POST, M, C2, ADJUST, BANK CHARGES, PADS, DOT, D, TEST001/002)",2846,0.27,776579,72.76
