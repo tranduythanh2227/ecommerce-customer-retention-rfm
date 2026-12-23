@@ -1,0 +1,118 @@
+/// Grain: 1 row = 1 MECE RFM segment with CRM priority, action plan & SegmentOrder.
+table rfm_segment_summary
+	lineageTag: 75f13d8d-1440-44f6-8636-56c274604dff
+
+	column rfm_segment
+		dataType: string
+		lineageTag: b9329301-8144-4505-bb20-e2f606fba648
+		summarizeBy: none
+		sourceColumn: rfm_segment
+		sortByColumn: segment_sort_order
+
+	column customers
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9189af72-4313-45c9-bdc7-baf52f9b6400
+		sourceColumn: customers
+
+	column total_orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5e7394db-6241-4705-b79a-5450b62322e6
+		sourceColumn: total_orders
+
+	column total_revenue_gbp
+		dataType: double
+		isHidden
+		formatString: £#,0.00
+		lineageTag: 2b6e21a1-7fad-4f6c-bf8d-b1c49b4fc087
+		sourceColumn: total_revenue_gbp
+
+	column median_recency_days
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: e7c49d7c-d22d-4679-91bc-d75a641f6ad5
+		sourceColumn: median_recency_days
+
+	column median_frequency_orders
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: 5834b4ea-c407-40da-9523-997845703bb7
+		sourceColumn: median_frequency_orders
+
+	column median_monetary_gbp
+		dataType: double
+		isHidden
+		formatString: £#,0.00
+		lineageTag: cd820dfe-74b2-48ee-af97-3b585cfa5aff
+		sourceColumn: median_monetary_gbp
+
+	column pct_customers
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 0248ea88-8b52-41da-a2ef-be22456d81d2
+		sourceColumn: pct_customers
+
+	column pct_revenue
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 60605534-4c76-4a69-ad97-9114def94130
+		sourceColumn: pct_revenue
+
+	column historical_clv_gbp
+		dataType: double
+		isHidden
+		formatString: £#,0.00
+		lineageTag: c1cdebea-df68-4515-9f10-5aabf0b289fd
+		sourceColumn: historical_clv_gbp
+
+	column aov_gbp
+		dataType: double
+		isHidden
+		formatString: £#,0.00
+		lineageTag: b8edaa75-6905-49f9-be90-cb8ba2ba1f8d
+		sourceColumn: aov_gbp
+
+	column avg_frequency
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 875f06f4-7cb9-467d-bb56-28ab35a73f79
+		sourceColumn: avg_frequency
+
+	column crm_priority
+		dataType: string
+		lineageTag: 23f66e59-1fb3-47a8-b171-e1abe9db4964
+		summarizeBy: none
+		sourceColumn: crm_priority
+
+	column crm_action
+		dataType: string
+		lineageTag: 5d8f2add-67ea-425c-9c00-cbc2dd24a267
+		summarizeBy: none
+		sourceColumn: crm_action
+
+	column segment_sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c824e5d-afa5-4bee-9e33-c7071e6296d0
+		summarizeBy: none
+		sourceColumn: segment_sort_order
+
+	partition rfm_segment_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "rfm_segment_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"rfm_segment", type text}, {"customers", Int64.Type}, {"total_orders", Int64.Type}, {"total_revenue_gbp", type number}, {"median_recency_days", type number}, {"median_frequency_orders", type number}, {"median_monetary_gbp", type number}, {"pct_customers", type number}, {"pct_revenue", type number}, {"historical_clv_gbp", type number}, {"aov_gbp", type number}, {"avg_frequency", type number}, {"crm_priority", type text}, {"crm_action", type text}, {"segment_sort_order", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+

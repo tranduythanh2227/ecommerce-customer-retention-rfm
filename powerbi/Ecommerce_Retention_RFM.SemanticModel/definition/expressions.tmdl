@@ -1,0 +1,6 @@
+/// Local folder path containing processed CSV files from SQL & Python pipeline.
+expression DataFolderPath = "C:\\path\\to\\ecommerce-customer-retention-rfm\\data\\processed\\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a4ce12c5-27a5-4dcc-96a8-872a33c758f3
+
+	annotation PBI_ResultType = Text
+

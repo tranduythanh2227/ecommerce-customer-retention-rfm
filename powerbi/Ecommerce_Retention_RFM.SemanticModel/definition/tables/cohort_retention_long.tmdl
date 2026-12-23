@@ -1,0 +1,83 @@
+/// Grain: 1 row = 1 cohort_month x 1 cohort_index. Preserves NULL (BLANK) for immature windows.
+table cohort_retention_long
+	lineageTag: f1f1d5c0-2ca0-4dc7-b70d-1537bd4b3f8e
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: 8ffcc6db-69a5-4a6e-af25-d9e842b6023f
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_size
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1e24a732-39e1-4ae0-9bb6-1abb8b417470
+		sourceColumn: cohort_size
+
+	column cohort_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d9d320e-d1b8-47b9-bb11-65a3c3ae7711
+		summarizeBy: none
+		sourceColumn: cohort_index
+
+	column activity_month
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: dd09494d-5e81-4ab0-b896-77bf47a09958
+		summarizeBy: none
+		sourceColumn: activity_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_mature_window
+		dataType: boolean
+		lineageTag: 8ef39651-f157-454a-8fe6-96d67272c0d8
+		summarizeBy: none
+		sourceColumn: is_mature_window
+
+	column is_partial_month
+		dataType: boolean
+		lineageTag: 1b927e08-a181-4353-966f-6e8215a30535
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+	column retained_customers
+		dataType: double
+		formatString: #,0
+		lineageTag: 5eb20906-b071-4c57-936c-e095a8a2b00c
+		sourceColumn: retained_customers
+
+	column retention_rate_pct
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: c0ba4db7-8a9c-4bf7-8121-1730b29fc2cc
+		sourceColumn: retention_rate_pct
+
+	column cohort_revenue_gbp
+		dataType: double
+		formatString: £#,0.00
+		lineageTag: 8f44cf3f-e0c5-4d94-8d29-0c912000da7d
+		sourceColumn: cohort_revenue_gbp
+
+	column CohortLabel = FORMAT(cohort_retention_long[cohort_month], "yyyy-MM")
+		dataType: string
+		lineageTag: fa71810d-039b-4101-93da-f911016a43e3
+		summarizeBy: none
+		sortByColumn: cohort_month
+
+	partition cohort_retention_long = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "cohort_retention_long.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Clean Empty Nulls" = Table.ReplaceValue(#"Promoted Headers", "", null, Replacer.ReplaceValue, {"retained_customers", "retention_rate_pct", "cohort_revenue_gbp"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Clean Empty Nulls", {{"cohort_month", type date}, {"cohort_size", Int64.Type}, {"cohort_index", Int64.Type}, {"activity_month", type date}, {"is_mature_window", type logical}, {"is_partial_month", type logical}, {"retained_customers", type number}, {"retention_rate_pct", type number}, {"cohort_revenue_gbp", type number}}, "en-US")
+				in
+				    #"Changed Type"
+

@@ -1,0 +1,66 @@
+/// Calendar Dimension (2009-12-01 to 2011-12-31).
+table DimDate
+	lineageTag: 45f6058b-2b3a-4011-80a7-d285ff074411
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 9a56e477-af73-43a7-b503-f3b516546e62
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 711f8808-f723-4613-890b-42c002c17dde
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column YearMonth
+		dataType: string
+		lineageTag: 54781d13-2566-46ca-8dc2-167d3d128163
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+		sortByColumn: MonthStart
+
+	column MonthStart
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 2c4f096c-9688-4b1c-a4c4-9d1418523b17
+		summarizeBy: none
+		sourceColumn: [MonthStart]
+
+	column MonthName
+		dataType: string
+		lineageTag: 2be9d5f7-0399-469b-bc60-7b2eca24cdef
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: MonthStart
+
+	column Quarter
+		dataType: string
+		lineageTag: 23d213e3-2fb2-4d98-af1b-f5e591c13015
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+	column IsPartialMonth
+		dataType: boolean
+		lineageTag: 1180ed43-7f1f-4bc0-9309-a034d9c23966
+		summarizeBy: none
+		sourceColumn: [IsPartialMonth]
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2009, 12, 1), DATE(2011, 12, 31)),
+				    "Year", YEAR([Date]),
+				    "YearMonth", FORMAT([Date], "yyyy-MM"),
+				    "MonthStart", DATE(YEAR([Date]), MONTH([Date]), 1),
+				    "MonthName", FORMAT([Date], "MMM yyyy"),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "IsPartialMonth", IF(DATE(YEAR([Date]), MONTH([Date]), 1) = DATE(2011, 12, 1), TRUE(), FALSE())
+				)
+
