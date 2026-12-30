@@ -1,6 +1,9 @@
 # Internal workflow / AI config / handoff files (not for public repo)
 .agents/
+.locked.json
 GEMINI.md
+handoff_context.md
+skills-lock.json
 prompt.md
 docs/ai_handoff_context.md
 docs/*_context*.md
